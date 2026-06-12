@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-board-light: #f0d9b5;
+  --color-board-dark: #b58863;
+  --color-board-selected: #7fc97f;
+  --color-board-move: #cdd16f;
+  --color-board-check: #e74c3c;
+  --color-board-last-move: #cdd26f;
+  --color-primary: #2c3e50;
+  --color-accent: #3498db;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #1a1a2e;
+  color: #ecf0f1;
+  min-height: 100vh;
+}
+
+.chess-piece {
+  font-size: clamp(24px, 5vw, 52px);
+  line-height: 1;
+  user-select: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.1s ease;
+  filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.4));
+}
+
+.chess-piece:hover {
+  transform: scale(1.1);
+}
+
+.chess-piece.dragging {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+.board-square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.board-square.light {
+  background-color: var(--color-board-light);
+}
+
+.board-square.dark {
+  background-color: var(--color-board-dark);
+}
+
+.board-square.selected {
+  background-color: var(--color-board-selected) !important;
+}
+
+.board-square.valid-move::after {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.board-square.valid-capture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.board-square.in-check {
+  background-color: var(--color-board-check) !important;
+}
+
+.board-square.last-move {
+  background-color: var(--color-board-last-move) !important;
+}
